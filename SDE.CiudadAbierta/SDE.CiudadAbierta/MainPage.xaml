@@ -1,0 +1,18 @@
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="SDE.CiudadAbierta.MainPage" Title="SDE · Ciudad Abierta">
+<ScrollView><StackLayout Padding="20" Spacing="16">
+<Label Text="AYUNTAMIENTO · SANTO DOMINGO ESTE" Style="{StaticResource Muted}" FontAttributes="Bold"/>
+<Frame BackgroundColor="#123D59" BorderColor="#123D59"><StackLayout Spacing="12">
+<Label Text="Tu ciudad,&#10;más cerca de ti." TextColor="White" FontSize="32" FontAttributes="Bold"/>
+<Label Text="Servicios, participación y una gestión abierta en un solo lugar." TextColor="#D6E9EE"/>
+<Label Text="PROTOTIPO ACADÉMICO · DATOS SIMULADOS" TextColor="#8CE0D0" FontSize="11"/>
+</StackLayout></Frame>
+<Label Text="¿Qué necesitas hoy?" Style="{StaticResource Heading}"/>
+<Button Text="01   Servicios municipales" Clicked="OpenModule" CommandParameter="Servicios"/>
+<Button Text="02   Rutas de recolección" Clicked="OpenModule" CommandParameter="Rutas"/>
+<Button Text="03   Crear reporte ciudadano" Clicked="OpenModule" CommandParameter="Reportar"/>
+<Button Text="04   Seguimiento de incidencias" Clicked="OpenModule" CommandParameter="Incidencias"/>
+<Button Text="05   Pagos municipales" Clicked="OpenModule" CommandParameter="Pagos"/>
+<Button Text="06   Transparencia" Clicked="OpenModule" CommandParameter="Transparencia"/>
+<Frame><StackLayout><Label Text="Una ciudad que te escucha" FontAttributes="Bold"/><Label Text="Registra una situación en tu sector y consulta cada paso de su atención." Style="{StaticResource Muted}"/></StackLayout></Frame>
+<Label Text="Demostración sin conexión. No se envían solicitudes ni se realizan cobros reales." Style="{StaticResource Muted}"/>
+</StackLayout></ScrollView></ContentPage>

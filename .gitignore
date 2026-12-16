@@ -1,3 +1,30 @@
+# Visual Studio y compilaciones locales
 .vs/
 **/bin/
 **/obj/
+packages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+
+# Datos y credenciales locales
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.mobileprovision
+*.db
+*.db3
+*.db3-*
+*.sqlite*
+*.apk
+*.aab
+*.ipa
+
+# Capturas reservadas para la entrega
+docs/evidencias-sqlite/

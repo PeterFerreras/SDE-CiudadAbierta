@@ -1,0 +1,9 @@
+<Application xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="SDE.CiudadAbierta.App">
+<Application.Resources><ResourceDictionary>
+<Style TargetType="ContentPage"><Setter Property="BackgroundColor" Value="#F3F6F8"/></Style>
+<Style TargetType="Label"><Setter Property="TextColor" Value="#19384A"/><Setter Property="FontSize" Value="15"/></Style>
+<Style TargetType="Button"><Setter Property="BackgroundColor" Value="#007E80"/><Setter Property="TextColor" Value="White"/><Setter Property="CornerRadius" Value="12"/><Setter Property="HeightRequest" Value="52"/><Setter Property="TextTransform" Value="None"/></Style>
+<Style TargetType="Frame"><Setter Property="CornerRadius" Value="18"/><Setter Property="HasShadow" Value="False"/><Setter Property="BackgroundColor" Value="White"/><Setter Property="Padding" Value="20"/><Setter Property="BorderColor" Value="#E0E8ED"/></Style>
+<Style x:Key="Heading" TargetType="Label"><Setter Property="FontSize" Value="25"/><Setter Property="FontAttributes" Value="Bold"/></Style>
+<Style x:Key="Muted" TargetType="Label"><Setter Property="TextColor" Value="#587080"/><Setter Property="FontSize" Value="13"/></Style>
+</ResourceDictionary></Application.Resources></Application>
