@@ -1,0 +1,21 @@
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SDE.CiudadAbierta.AvisosPage" Title="Avisos en línea">
+    <Grid Padding="20" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
+        <Label Text="Avisos municipales" Style="{StaticResource Heading}" />
+        <Button Grid.Row="1" x:Name="Consultar" Text="Consultar avisos" Clicked="ConsultarAvisos" />
+        <Label Grid.Row="2" x:Name="Estado" Text="Consulta los avisos de demostración." />
+        <CollectionView Grid.Row="3" x:Name="Avisos" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,0,0,10">
+                        <StackLayout>
+                            <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+                            <Label Text="{Binding Detalle}" />
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

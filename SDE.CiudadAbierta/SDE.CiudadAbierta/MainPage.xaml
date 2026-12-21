@@ -13,6 +13,8 @@
 <Button Text="04   Seguimiento de incidencias" Clicked="OpenModule" CommandParameter="Incidencias"/>
 <Button Text="05   Pagos municipales" Clicked="OpenModule" CommandParameter="Pagos"/>
 <Button Text="06   Transparencia" Clicked="OpenModule" CommandParameter="Transparencia"/>
+<Button Text="Avisos en línea" Clicked="OpenAvisos"/>
 <Frame><StackLayout><Label Text="Una ciudad que te escucha" FontAttributes="Bold"/><Label Text="Registra una situación en tu sector y consulta cada paso de su atención." Style="{StaticResource Muted}"/></StackLayout></Frame>
-<Label Text="Demostración sin conexión. No se envían solicitudes ni se realizan cobros reales." Style="{StaticResource Muted}"/>
+<Label Text="Prototipo académico. Los avisos y los pagos son simulados." Style="{StaticResource Muted}"/>
 </StackLayout></ScrollView></ContentPage>
+
