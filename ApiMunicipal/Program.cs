@@ -4,8 +4,9 @@ var app = builder.Build();
 
 app.MapGet("/api/avisos", () => new[]
 {
-    new { id = 1, titulo = "Recolección en Los Mina", detalle = "Recorrido de ejemplo: lunes, miércoles y viernes a partir de las 07:00." },
-    new { id = 2, titulo = "Jornada de limpieza", detalle = "Jornada comunitaria simulada en Alma Rosa." }
+    new { id = 1, titulo = "Recolección en Los Mina", detalle = "Consulta el horario y los puntos del recorrido en la sección Recolección." },
+    new { id = 2, titulo = "Jornada de limpieza", detalle = "Consulta las opciones de limpieza comunitaria en la sección Servicios." }
 });
 
 app.Run();
+

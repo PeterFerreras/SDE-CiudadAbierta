@@ -1,20 +1,69 @@
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="SDE.CiudadAbierta.MainPage" Title="SDE · Ciudad Abierta">
-<ScrollView><StackLayout Padding="20" Spacing="16">
-<Label Text="AYUNTAMIENTO · SANTO DOMINGO ESTE" Style="{StaticResource Muted}" FontAttributes="Bold"/>
-<Frame BackgroundColor="#123D59" BorderColor="#123D59"><StackLayout Spacing="12">
-<Label Text="Tu ciudad,&#10;más cerca de ti." TextColor="White" FontSize="32" FontAttributes="Bold"/>
-<Label Text="Servicios, participación y una gestión abierta en un solo lugar." TextColor="#D6E9EE"/>
-<Label Text="PROTOTIPO ACADÉMICO · DATOS SIMULADOS" TextColor="#8CE0D0" FontSize="11"/>
-</StackLayout></Frame>
-<Label Text="¿Qué necesitas hoy?" Style="{StaticResource Heading}"/>
-<Button Text="01   Servicios municipales" Clicked="OpenModule" CommandParameter="Servicios"/>
-<Button Text="02   Rutas de recolección" Clicked="OpenModule" CommandParameter="Rutas"/>
-<Button Text="03   Crear reporte ciudadano" Clicked="OpenModule" CommandParameter="Reportar"/>
-<Button Text="04   Seguimiento de incidencias" Clicked="OpenModule" CommandParameter="Incidencias"/>
-<Button Text="05   Pagos municipales" Clicked="OpenModule" CommandParameter="Pagos"/>
-<Button Text="06   Transparencia" Clicked="OpenModule" CommandParameter="Transparencia"/>
-<Button Text="Avisos en línea" Clicked="OpenAvisos"/>
-<Frame><StackLayout><Label Text="Una ciudad que te escucha" FontAttributes="Bold"/><Label Text="Registra una situación en tu sector y consulta cada paso de su atención." Style="{StaticResource Muted}"/></StackLayout></Frame>
-<Label Text="Prototipo académico. Los avisos y los pagos son simulados." Style="{StaticResource Muted}"/>
-</StackLayout></ScrollView></ContentPage>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SDE.CiudadAbierta.MainPage" Title="Ciudad Abierta">
+  <ScrollView>
+    <StackLayout Padding="18,16,18,24" Spacing="14">
+      <Frame BackgroundColor="#123D59" BorderColor="#123D59" Padding="20">
+        <StackLayout Spacing="8">
+          <Label Text="AYUNTAMIENTO DE SANTO DOMINGO ESTE" TextColor="#A6DFD9" FontSize="11" FontAttributes="Bold"/>
+          <Label Text="Ciudad Abierta" TextColor="White" FontSize="33" FontAttributes="Bold"/>
+          <Label Text="Consulta servicios y da seguimiento a tus reportes." TextColor="#E2EEF1" FontSize="15"/>
+        </StackLayout>
+      </Frame>
+      <Button Text="Ver avisos municipales   →" Clicked="OpenAvisos" />
+      <Label Text="Servicios a la ciudadanía" Style="{StaticResource Heading}" Margin="0,4,0,0"/>
+      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+      <Frame Grid.Row="0" Grid.Column="0" Padding="14" AutomationProperties.Name="Servicios">
+        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Servicios"/></Frame.GestureRecognizers>
+        <StackLayout Spacing="5">
+          <Label Text="Servicios" FontSize="17" FontAttributes="Bold"/>
+          <Label Text="Trámites y solicitudes" Style="{StaticResource Muted}"/>
+          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
+        </StackLayout>
+      </Frame>
+      <Frame Grid.Row="0" Grid.Column="1" Padding="14" AutomationProperties.Name="Recolección">
+        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Rutas"/></Frame.GestureRecognizers>
+        <StackLayout Spacing="5">
+          <Label Text="Recolección" FontSize="17" FontAttributes="Bold"/>
+          <Label Text="Sectores y horarios" Style="{StaticResource Muted}"/>
+          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
+        </StackLayout>
+      </Frame>
+      <Frame Grid.Row="1" Grid.Column="0" Padding="14" AutomationProperties.Name="Reportar">
+        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Reportar"/></Frame.GestureRecognizers>
+        <StackLayout Spacing="5">
+          <Label Text="Reportar" FontSize="17" FontAttributes="Bold"/>
+          <Label Text="Registrar una incidencia" Style="{StaticResource Muted}"/>
+          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
+        </StackLayout>
+      </Frame>
+      <Frame Grid.Row="1" Grid.Column="1" Padding="14" AutomationProperties.Name="Seguimiento">
+        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Incidencias"/></Frame.GestureRecognizers>
+        <StackLayout Spacing="5">
+          <Label Text="Seguimiento" FontSize="17" FontAttributes="Bold"/>
+          <Label Text="Consultar tus reportes" Style="{StaticResource Muted}"/>
+          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
+        </StackLayout>
+      </Frame>
+      <Frame Grid.Row="2" Grid.Column="0" Padding="14" AutomationProperties.Name="Pagos">
+        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Pagos"/></Frame.GestureRecognizers>
+        <StackLayout Spacing="5">
+          <Label Text="Pagos" FontSize="17" FontAttributes="Bold"/>
+          <Label Text="Cuentas y comprobantes" Style="{StaticResource Muted}"/>
+          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
+        </StackLayout>
+      </Frame>
+      <Frame Grid.Row="2" Grid.Column="1" Padding="14" AutomationProperties.Name="Transparencia">
+        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Transparencia"/></Frame.GestureRecognizers>
+        <StackLayout Spacing="5">
+          <Label Text="Transparencia" FontSize="17" FontAttributes="Bold"/>
+          <Label Text="Presupuesto e indicadores" Style="{StaticResource Muted}"/>
+          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
+        </StackLayout>
+      </Frame>
+      </Grid>
+      <Button Text="Audio municipal" Clicked="OpenAudio"/>
+    </StackLayout>
+  </ScrollView>
+</ContentPage>
 

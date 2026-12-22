@@ -1,6 +1,7 @@
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="SDE.CiudadAbierta.ModulePage">
 <ScrollView><StackLayout x:Name="Body" Padding="20" Spacing="16">
-<Label Text="SDE CIUDAD ABIERTA / DEMOSTRACIÓN" Style="{StaticResource Muted}"/>
+
 <Label x:Name="Heading" Style="{StaticResource Heading}"/>
 <Label x:Name="Intro" Style="{StaticResource Muted}"/>
 </StackLayout></ScrollView></ContentPage>
+

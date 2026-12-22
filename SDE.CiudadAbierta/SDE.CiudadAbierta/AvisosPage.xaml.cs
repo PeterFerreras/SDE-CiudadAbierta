@@ -15,7 +15,19 @@ namespace SDE.CiudadAbierta
             InitializeComponent();
         }
 
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+            if (Avisos.ItemsSource == null && Consultar.IsEnabled)
+                await CargarAvisosAsync();
+        }
+
         private async void ConsultarAvisos(object sender, EventArgs e)
+        {
+            await CargarAvisosAsync();
+        }
+
+        private async Task CargarAvisosAsync()
         {
             Consultar.IsEnabled = false;
             Avisos.ItemsSource = null;
@@ -27,13 +39,13 @@ namespace SDE.CiudadAbierta
                 Avisos.ItemsSource = avisos;
                 Estado.Text = avisos.Count == 0 ? "No hay avisos disponibles." : $"Avisos recibidos: {avisos.Count}";
             }
-            catch (TaskCanceledException)
+            catch (OperationCanceledException)
             {
                 Estado.Text = "La consulta tardó demasiado. Intenta de nuevo.";
             }
             catch (HttpRequestException)
             {
-                Estado.Text = "No se pudo consultar la API. Comprueba que el servicio esté iniciado.";
+                Estado.Text = "Los avisos no están disponibles. Pulsa Actualizar avisos para reintentar.";
             }
             catch (SerializationException)
             {
@@ -46,3 +58,5 @@ namespace SDE.CiudadAbierta
         }
     }
 }
+
+

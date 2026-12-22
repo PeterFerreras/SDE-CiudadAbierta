@@ -7,7 +7,7 @@ namespace SDE.CiudadAbierta {
  readonly string module;
  public ModulePage(string name) {
  InitializeComponent(); module=name; Title=name; Heading.Text=name;
- Intro.Text="Información ilustrativa para la entrega académica.";
+
  if(service.LoadWarning!=null) Body.Children.Add(new Label { Text=service.LoadWarning });
  switch(name) {
  case "Servicios": Services(); break;
@@ -35,8 +35,8 @@ namespace SDE.CiudadAbierta {
  var category=Pick("Tipo de solicitud","Residuos acumulados","Alumbrado público","Vía deteriorada","Retiro de residuos","Uso de espacios públicos","Planeamiento urbano");
  var address=new Entry {Placeholder="Sector, calle y referencia",MaxLength=180}; Body.Children.Add(new Label {Text="Ubicación"}); Body.Children.Add(address);
  var description=new Editor {Placeholder="Describe el problema o servicio requerido",HeightRequest=120,MaxLength=1000}; Body.Children.Add(new Label {Text="Descripción"}); Body.Children.Add(description);
- var consent=new Switch(); Body.Children.Add(new Label {Text="Acepto guardar estos datos en este dispositivo para la demostración."}); Body.Children.Add(consent);
- Action("Registrar reporte simulado",async(s,e)=>{
+ var consent=new Switch(); Body.Children.Add(new Label {Text="Acepto guardar estos datos en este dispositivo."}); Body.Children.Add(consent);
+ Action("Guardar reporte",async(s,e)=>{
  if(category.SelectedIndex<0 || string.IsNullOrWhiteSpace(address.Text) || address.Text.Trim().Length<5 || string.IsNullOrWhiteSpace(description.Text) || description.Text.Trim().Length<10 || !consent.IsToggled) { await DisplayAlert("Revisa el formulario","Selecciona un tipo, indica una ubicación (mínimo 5 caracteres), describe la situación (mínimo 10) y acepta el guardado local.","Entendido"); return; }
  try {
  var item=service.Create(category.SelectedItem.ToString(),address.Text.Trim(),description.Text.Trim());
@@ -104,17 +104,18 @@ namespace SDE.CiudadAbierta {
  }
  }
  void Transparency() {
- Intro.Text="Ejercicio académico. Estas cifras y documentos no representan información oficial.";
+ Intro.Text="Cifras de referencia. Consulta los indicadores y el presupuesto.";
  Card("Presupuesto ilustrativo · 2026","RD$ 120 millones programados\nRD$ 78 millones ejecutados · 65%");
  Body.Children.Add(new ProgressBar {Progress=.65,ProgressColor=Color.FromHex("#007E80")});
  Card("Distribución de ejemplo","Limpieza urbana · 45%\nInfraestructura · 30%\nServicios comunitarios · 15%\nAdministración · 10%");
  Card("Indicadores de ejemplo","240 reportes recibidos\n168 resueltos · 70%\nTiempo medio de atención: 3 días");
  foreach(var title in new[]{"Ejecución presupuestaria","Compras y contrataciones","Rendición de cuentas"}) {
- Action("Consultar: "+title,async(s,e)=>await DisplayAlert(title,"Documento ilustrativo\nPeríodo: 2026\nEste prototipo muestra la organización de la información pública. Para la versión productiva se integrarán documentos oficiales verificables.","Cerrar"));
+ Action("Consultar: "+title,async(s,e)=>await DisplayAlert(title,"Documento ilustrativo\nPeríodo: 2026\nResumen de referencia para el período indicado.","Cerrar"));
  }
  }
  }
 }
+
 
 
 

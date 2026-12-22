@@ -1,18 +1,25 @@
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="SDE.CiudadAbierta.AvisosPage" Title="Avisos en línea">
-    <Grid Padding="20" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
-        <Label Text="Avisos municipales" Style="{StaticResource Heading}" />
-        <Button Grid.Row="1" x:Name="Consultar" Text="Consultar avisos" Clicked="ConsultarAvisos" />
-        <Label Grid.Row="2" x:Name="Estado" Text="Consulta los avisos de demostración." />
-        <CollectionView Grid.Row="3" x:Name="Avisos" SelectionMode="None">
+             x:Class="SDE.CiudadAbierta.AvisosPage" Title="Avisos municipales">
+    <Grid Padding="18,16,18,18" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+        <Frame BackgroundColor="#123D59" BorderColor="#123D59" Padding="18">
+            <StackLayout Spacing="7">
+                <Label Text="Información municipal" TextColor="White" FontSize="25" FontAttributes="Bold"/>
+                <Label x:Name="Estado" Text="Consulta las novedades de tu municipio." TextColor="#E2EEF1"/>
+            </StackLayout>
+        </Frame>
+        <Button Grid.Row="1" x:Name="Consultar" Text="Actualizar avisos" Clicked="ConsultarAvisos" />
+        <CollectionView Grid.Row="2" x:Name="Avisos" SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame Margin="0,0,0,10">
-                        <StackLayout>
-                            <Label Text="{Binding Titulo}" FontAttributes="Bold" />
-                            <Label Text="{Binding Detalle}" />
-                        </StackLayout>
+                    <Frame Margin="0,0,0,10" Padding="0">
+                        <Grid ColumnDefinitions="5,*" ColumnSpacing="0">
+                            <BoxView Color="#007E80"/>
+                            <StackLayout Grid.Column="1" Padding="15" Spacing="6">
+                                <Label Text="{Binding Titulo}" FontSize="18" FontAttributes="Bold"/>
+                                <Label Text="{Binding Detalle}" TextColor="#486577"/>
+                            </StackLayout>
+                        </Grid>
                     </Frame>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

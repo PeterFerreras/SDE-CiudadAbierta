@@ -1,0 +1,21 @@
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SDE.CiudadAbierta.AudioPage" Title="Audio municipal">
+    <ScrollView>
+        <StackLayout Padding="18" Spacing="14">
+            <Frame BackgroundColor="#123D59" BorderColor="#123D59">
+                <StackLayout Spacing="8">
+                    <Label Text="Sintonía de Ciudad Abierta" TextColor="White" FontSize="25" FontAttributes="Bold"/>
+                    <Label Text="Audio instrumental · 9 segundos" TextColor="#E2EEF1"/>
+                </StackLayout>
+            </Frame>
+            <Frame>
+                <StackLayout Spacing="12">
+                    <Label x:Name="Estado" Text="Listo para reproducir." />
+                    <Button x:Name="BotonReproducir" Text="Reproducir audio" Clicked="Reproducir"/>
+                    <Button x:Name="BotonDetener" Text="Detener" Clicked="Detener" IsEnabled="False"/>
+                </StackLayout>
+            </Frame>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
