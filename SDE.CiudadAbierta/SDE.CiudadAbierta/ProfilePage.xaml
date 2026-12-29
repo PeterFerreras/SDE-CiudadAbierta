@@ -1,0 +1,16 @@
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:SDE.CiudadAbierta" x:Class="SDE.CiudadAbierta.ProfilePage" Title="Mi perfil" NavigationPage.HasNavigationBar="False">
+ <Grid RowDefinitions="Auto,*" RowSpacing="0"><local:CitizenHeader x:Name="Header"/>
+  <ScrollView Grid.Row="1"><StackLayout Padding="20" Spacing="18">
+   <Label Text="Mi perfil" FontSize="28" FontAttributes="Bold"/>
+   <Frame Padding="22"><StackLayout Spacing="12">
+    <Frame x:Name="Avatar" Padding="0" WidthRequest="92" HeightRequest="92" CornerRadius="46" IsClippedToBounds="True" HorizontalOptions="Center" BackgroundColor="#EAF5FC"/>
+    <Button x:Name="ChangePhoto" Text="Cambiar foto de perfil" Clicked="ChangePhotoClicked" BackgroundColor="Transparent" TextColor="#008BC1"/>
+    <Label Text="Nombre completo" FontAttributes="Bold" FontSize="13"/><Entry x:Name="NameEntry" Placeholder="¿Cómo te llamas?" MaxLength="80"/>
+    <Label Text="Sector o comunidad" FontAttributes="Bold" FontSize="13"/><Entry x:Name="SectorEntry" Placeholder="Tu sector en Santo Domingo Este" MaxLength="100"/>
+   </StackLayout></Frame>
+   <Button Text="Guardar perfil" Clicked="SaveProfile"/>
+   <Label x:Name="Saved" IsVisible="False" Text="Perfil actualizado" TextColor="#427E2C" HorizontalTextAlignment="Center"/>
+   <Label Text="Tu perfil se guarda en este dispositivo. No requiere crear una cuenta." Style="{StaticResource Muted}"/>
+  </StackLayout></ScrollView>
+ </Grid>
+</ContentPage>

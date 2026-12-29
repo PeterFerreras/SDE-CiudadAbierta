@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <style name="SplashTheme" parent="MainTheme">
+   <item name="android:windowBackground">@drawable/costa_splash</item>
+   <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+   <item name="android:windowSplashScreenAnimatedIcon">@drawable/costa_mark</item>
+   <item name="android:windowSplashScreenIconBackgroundColor">#FFFFFF</item>
+   <item name="android:windowNoTitle">true</item>
+   <item name="android:windowActionBar">false</item>
+ </style>
+</resources>

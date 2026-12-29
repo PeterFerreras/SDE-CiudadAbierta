@@ -1,0 +1,12 @@
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:SDE.CiudadAbierta"
+ x:Class="SDE.CiudadAbierta.PaymentsPage" Title="Pagos municipales" NavigationPage.HasNavigationBar="False">
+ <Grid RowDefinitions="Auto,*" RowSpacing="0"><local:CitizenHeader x:Name="Header"/>
+  <ScrollView Grid.Row="1"><StackLayout Padding="20" Spacing="18">
+   <Label Text="Pagos municipales" FontSize="27" FontAttributes="Bold"/>
+   <Frame BackgroundColor="#064B83" BorderColor="#064B83"><StackLayout Spacing="7"><Label Text="BALANCE PENDIENTE" FontSize="11" FontAttributes="Bold" TextColor="#CDE8F8"/><Label x:Name="Balance" FontSize="33" TextColor="White" FontAttributes="Bold"/><Label Text="Cuenta local de prueba · Valores en RD$" TextColor="#D6EAF6" FontSize="12"/></StackLayout></Frame>
+   <Label Text="Conceptos y comprobantes" FontSize="20" FontAttributes="Bold"/>
+   <StackLayout x:Name="Bills" Spacing="12"/>
+   <Frame BackgroundColor="#FFF8E6" BorderColor="#FFF0C1" Padding="15"><Label Text="Los pagos registran un movimiento local de prueba. No se realizan cargos ni se solicitan datos bancarios." FontSize="12" TextColor="#7F651E"/></Frame>
+  </StackLayout></ScrollView>
+ </Grid>
+</ContentPage>

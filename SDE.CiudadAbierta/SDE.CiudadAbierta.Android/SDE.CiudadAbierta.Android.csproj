@@ -21,6 +21,7 @@
     <AndroidEnableSGenConcurrent>true</AndroidEnableSGenConcurrent>
     <AndroidUseAapt2>true</AndroidUseAapt2>
     <AndroidHttpClientHandlerType>Xamarin.Android.Net.AndroidClientHandler</AndroidHttpClientHandlerType>
+    <AndroidBoundExceptionType>System</AndroidBoundExceptionType>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
   </PropertyGroup>
@@ -71,6 +72,16 @@
     <None Include="Properties\AndroidManifest.xml" />
   </ItemGroup>
   <ItemGroup>
+    <AndroidResource Include="Resources\drawable\nav_home.xml" />
+    <AndroidResource Include="Resources\drawable\nav_report.xml" />
+    <AndroidResource Include="Resources\drawable\nav_cases.xml" />
+    <AndroidResource Include="Resources\drawable\nav_wallet.xml" />
+    <AndroidResource Include="Resources\drawable\nav_person.xml" />
+    <AndroidResource Include="Resources\drawable\costa_logo.png" />
+    <AndroidResource Include="Resources\drawable\costa_mark.xml" />
+    <AndroidResource Include="Resources\drawable\costa_launcher.xml" />
+    <AndroidResource Include="Resources\drawable\costa_splash.xml" />
+    <AndroidResource Include="Resources\values-v31\styles.xml" />
     <AndroidResource Include="Resources\values\styles.xml" />
     <AndroidResource Include="Resources\raw\sintonia_municipal.wav" />
     <AndroidResource Include="Resources\xml\avisos_network_config.xml" />

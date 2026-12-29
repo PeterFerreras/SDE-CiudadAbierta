@@ -12,7 +12,7 @@ namespace SDE.CiudadAbierta.Droid
         public const string TableName = "ReportesCiudadanos";
 
         public CitizenCaseDatabase(Context context)
-            : base(context.ApplicationContext, FileName, null, 1) { }
+            : base(context.ApplicationContext, FileName, null, 2) { }
 
         public override void OnCreate(SQLiteDatabase db)
         {
@@ -21,14 +21,33 @@ namespace SDE.CiudadAbierta.Droid
                 Categoria TEXT NOT NULL,
                 Ubicacion TEXT NOT NULL,
                 Descripcion TEXT NOT NULL,
-                FechaRegistro TEXT NOT NULL
+                FechaRegistro TEXT NOT NULL,
+                Latitud REAL,
+                Longitud REAL
+            )");
+            CreatePhotosTable(db);
+        }
+
+        static void CreatePhotosTable(SQLiteDatabase db)
+        {
+            db.ExecSQL(@"CREATE TABLE IF NOT EXISTS ReporteFotos (
+                ReporteId TEXT NOT NULL,
+                Ruta TEXT NOT NULL,
+                Orden INTEGER NOT NULL,
+                PRIMARY KEY (ReporteId, Orden),
+                FOREIGN KEY (ReporteId) REFERENCES ReportesCiudadanos(Id)
             )");
         }
 
         public override void OnUpgrade(SQLiteDatabase db, int oldVersion, int newVersion)
         {
-            // Version 1 is the initial schema. Future versions must migrate without dropping data.
-            throw new NotSupportedException("No existe una migración para esta versión de la base de datos.");
+            // Additive migration: keep every existing report and add its optional photos.
+            if (oldVersion < 2)
+            {
+                db.ExecSQL("ALTER TABLE ReportesCiudadanos ADD COLUMN Latitud REAL");
+                db.ExecSQL("ALTER TABLE ReportesCiudadanos ADD COLUMN Longitud REAL");
+                CreatePhotosTable(db);
+            }
         }
 
         static ContentValues Values(CitizenCase item)
@@ -39,6 +58,11 @@ namespace SDE.CiudadAbierta.Droid
             values.Put("Ubicacion", item.Address);
             values.Put("Descripcion", item.Description);
             values.Put("FechaRegistro", item.Created);
+            if (item.HasLocation)
+            {
+                values.Put("Latitud", item.Latitude.Value);
+                values.Put("Longitud", item.Longitude.Value);
+            }
             return values;
         }
 
@@ -70,7 +94,7 @@ namespace SDE.CiudadAbierta.Droid
         public List<CitizenCase> Read(string search)
         {
             var items = new List<CitizenCase>();
-            var sql = "SELECT Id, Categoria, Ubicacion, Descripcion, FechaRegistro FROM ReportesCiudadanos";
+            var sql = "SELECT Id, Categoria, Ubicacion, Descripcion, FechaRegistro, Latitud, Longitud FROM ReportesCiudadanos";
             string[] args = null;
             if (!string.IsNullOrWhiteSpace(search))
             {
@@ -85,15 +109,40 @@ namespace SDE.CiudadAbierta.Droid
                     items.Add(new CitizenCase {
                         Id = cursor.GetString(0), Category = cursor.GetString(1),
                         Address = cursor.GetString(2), Description = cursor.GetString(3),
-                        Created = cursor.GetString(4)
+                        Created = cursor.GetString(4),
+                        Latitude = cursor.IsNull(5) ? (double?)null : cursor.GetDouble(5),
+                        Longitude = cursor.IsNull(6) ? (double?)null : cursor.GetDouble(6)
                     });
+            var byId = new Dictionary<string, CitizenCase>();
+            foreach (var item in items) byId[item.Id] = item;
+            using (var photos = ReadableDatabase.RawQuery(
+                "SELECT ReporteId, Ruta FROM ReporteFotos ORDER BY Orden", null))
+                while (photos.MoveToNext())
+                    if (byId.TryGetValue(photos.GetString(0), out var item))
+                        item.PhotoPaths.Add(photos.GetString(1));
             return items;
         }
 
         public void Insert(CitizenCase item)
         {
-            using (var values = Values(item))
-                WritableDatabase.InsertOrThrow(TableName, null, values);
+            var db = WritableDatabase;
+            db.BeginTransaction();
+            try
+            {
+                using (var values = Values(item))
+                    db.InsertOrThrow(TableName, null, values);
+                if (item.PhotoPaths != null)
+                    for (int i = 0; i < item.PhotoPaths.Count; i++)
+                        using (var photo = new ContentValues())
+                        {
+                            photo.Put("ReporteId", item.Id);
+                            photo.Put("Ruta", item.PhotoPaths[i]);
+                            photo.Put("Orden", i);
+                            db.InsertOrThrow("ReporteFotos", null, photo);
+                        }
+                db.SetTransactionSuccessful();
+            }
+            finally { db.EndTransaction(); }
         }
     }
 }

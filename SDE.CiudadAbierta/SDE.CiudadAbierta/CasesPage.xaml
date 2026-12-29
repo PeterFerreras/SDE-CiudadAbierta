@@ -1,0 +1,31 @@
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:local="clr-namespace:SDE.CiudadAbierta" x:Class="SDE.CiudadAbierta.CasesPage" Title="Mis incidencias" NavigationPage.HasNavigationBar="False">
+ <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="0">
+  <local:CitizenHeader x:Name="Header"/>
+  <StackLayout Grid.Row="1" Padding="20,20,20,10" Spacing="6">
+   <Label Text="Mis incidencias" FontSize="27" FontAttributes="Bold"/>
+   <Label Text="Abre un reporte para ver su detalle, fotos y seguimiento." Style="{StaticResource Muted}"/>
+   <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+    <Label x:Name="Count" Text="Tus reportes" TextColor="#008BC1" FontAttributes="Bold" FontSize="12"/>
+    <Label Grid.Column="1" Text="Guardados en este dispositivo" TextColor="#6A8296" FontSize="10"/>
+   </Grid>
+  </StackLayout>
+  <SearchBar Grid.Row="2" x:Name="Search" Placeholder="Buscar por código o sector" TextChanged="SearchChanged" Margin="13,0,13,8" BackgroundColor="Transparent"/>
+  <RefreshView Grid.Row="3" x:Name="Refresh" Refreshing="RefreshRequested">
+   <CollectionView x:Name="Cases" SelectionMode="Single" SelectionChanged="CaseSelected" Margin="18,0">
+    <CollectionView.EmptyView><StackLayout Padding="20,35" Spacing="10"><Label Text="No encontramos reportes" FontSize="19" FontAttributes="Bold" HorizontalTextAlignment="Center"/><Label Text="Prueba otra búsqueda o registra una nueva incidencia." Style="{StaticResource Muted}" HorizontalTextAlignment="Center"/></StackLayout></CollectionView.EmptyView>
+    <CollectionView.ItemTemplate><DataTemplate>
+     <Frame Padding="16" Margin="0,0,0,12"><StackLayout Spacing="10">
+      <Grid ColumnDefinitions="*,Auto"><Label Text="{Binding Id}" FontAttributes="Bold" FontSize="12" TextColor="#008BC1"/><Frame Grid.Column="1" Padding="8,3" CornerRadius="8" BackgroundColor="#EAF5EF" BorderColor="#EAF5EF"><Label Text="{Binding StatusText}" TextColor="#3B7C49" FontSize="10" FontAttributes="Bold"/></Frame></Grid>
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+       <StackLayout Spacing="5"><Label Text="{Binding Category}" FontSize="19" FontAttributes="Bold"/><Label Text="{Binding Address}" FontSize="12" TextColor="#607D91"/><Label Text="{Binding Description}" FontSize="13" MaxLines="2" LineBreakMode="TailTruncation"/></StackLayout>
+       <Frame Grid.Column="1" IsVisible="{Binding HasPhotos}" Padding="0" CornerRadius="12" IsClippedToBounds="True"><Image Source="{Binding CoverPhoto}" WidthRequest="64" HeightRequest="76" Aspect="AspectFill"/></Frame>
+      </Grid>
+      <BoxView HeightRequest="1" Color="#EAF0F5"/>
+      <Grid ColumnDefinitions="*,Auto"><Label Text="{Binding Created}" FontSize="11" TextColor="#71899D"/><Label Grid.Column="1" Text="Ver detalle  →" FontSize="12" TextColor="#064B83" FontAttributes="Bold"/></Grid>
+     </StackLayout></Frame>
+    </DataTemplate></CollectionView.ItemTemplate>
+   </CollectionView>
+  </RefreshView>
+ </Grid>
+</ContentPage>

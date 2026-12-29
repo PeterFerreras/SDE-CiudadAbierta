@@ -10,7 +10,7 @@ namespace SDE.CiudadAbierta
         {
             InitializeComponent();
 
-            MainPage = new NavigationPage(new MainPage()) { BarBackgroundColor = Color.FromHex("#123D59"), BarTextColor = Color.White };
+            MainPage = new AppTabs();
         }
 
         protected override void OnStart()

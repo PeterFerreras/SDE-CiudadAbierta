@@ -1,69 +1,28 @@
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="SDE.CiudadAbierta.MainPage" Title="Ciudad Abierta">
-  <ScrollView>
-    <StackLayout Padding="18,16,18,24" Spacing="14">
-      <Frame BackgroundColor="#123D59" BorderColor="#123D59" Padding="20">
-        <StackLayout Spacing="8">
-          <Label Text="AYUNTAMIENTO DE SANTO DOMINGO ESTE" TextColor="#A6DFD9" FontSize="11" FontAttributes="Bold"/>
-          <Label Text="Ciudad Abierta" TextColor="White" FontSize="33" FontAttributes="Bold"/>
-          <Label Text="Consulta servicios y da seguimiento a tus reportes." TextColor="#E2EEF1" FontSize="15"/>
-        </StackLayout>
-      </Frame>
-      <Button Text="Ver avisos municipales   →" Clicked="OpenAvisos" />
-      <Label Text="Servicios a la ciudadanía" Style="{StaticResource Heading}" Margin="0,4,0,0"/>
-      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
-      <Frame Grid.Row="0" Grid.Column="0" Padding="14" AutomationProperties.Name="Servicios">
-        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Servicios"/></Frame.GestureRecognizers>
-        <StackLayout Spacing="5">
-          <Label Text="Servicios" FontSize="17" FontAttributes="Bold"/>
-          <Label Text="Trámites y solicitudes" Style="{StaticResource Muted}"/>
-          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
-        </StackLayout>
-      </Frame>
-      <Frame Grid.Row="0" Grid.Column="1" Padding="14" AutomationProperties.Name="Recolección">
-        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Rutas"/></Frame.GestureRecognizers>
-        <StackLayout Spacing="5">
-          <Label Text="Recolección" FontSize="17" FontAttributes="Bold"/>
-          <Label Text="Sectores y horarios" Style="{StaticResource Muted}"/>
-          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
-        </StackLayout>
-      </Frame>
-      <Frame Grid.Row="1" Grid.Column="0" Padding="14" AutomationProperties.Name="Reportar">
-        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Reportar"/></Frame.GestureRecognizers>
-        <StackLayout Spacing="5">
-          <Label Text="Reportar" FontSize="17" FontAttributes="Bold"/>
-          <Label Text="Registrar una incidencia" Style="{StaticResource Muted}"/>
-          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
-        </StackLayout>
-      </Frame>
-      <Frame Grid.Row="1" Grid.Column="1" Padding="14" AutomationProperties.Name="Seguimiento">
-        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Incidencias"/></Frame.GestureRecognizers>
-        <StackLayout Spacing="5">
-          <Label Text="Seguimiento" FontSize="17" FontAttributes="Bold"/>
-          <Label Text="Consultar tus reportes" Style="{StaticResource Muted}"/>
-          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
-        </StackLayout>
-      </Frame>
-      <Frame Grid.Row="2" Grid.Column="0" Padding="14" AutomationProperties.Name="Pagos">
-        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Pagos"/></Frame.GestureRecognizers>
-        <StackLayout Spacing="5">
-          <Label Text="Pagos" FontSize="17" FontAttributes="Bold"/>
-          <Label Text="Cuentas y comprobantes" Style="{StaticResource Muted}"/>
-          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
-        </StackLayout>
-      </Frame>
-      <Frame Grid.Row="2" Grid.Column="1" Padding="14" AutomationProperties.Name="Transparencia">
-        <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Transparencia"/></Frame.GestureRecognizers>
-        <StackLayout Spacing="5">
-          <Label Text="Transparencia" FontSize="17" FontAttributes="Bold"/>
-          <Label Text="Presupuesto e indicadores" Style="{StaticResource Muted}"/>
-          <Label Text="→" FontSize="20" TextColor="#007E80" HorizontalOptions="End"/>
-        </StackLayout>
-      </Frame>
-      </Grid>
-      <Button Text="Audio municipal" Clicked="OpenAudio"/>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:SDE.CiudadAbierta"
+ x:Class="SDE.CiudadAbierta.MainPage" Title="Inicio" NavigationPage.HasNavigationBar="False">
+ <Grid RowDefinitions="Auto,*" RowSpacing="0">
+  <local:CitizenHeader x:Name="Header"/>
+  <ScrollView Grid.Row="1"><StackLayout Padding="18,16,18,24" Spacing="19">
+   <Frame Padding="21" BorderColor="#064B83"><Frame.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#064B83" Offset="0"/><GradientStop Color="#008FC1" Offset="1"/></LinearGradientBrush></Frame.Background>
+    <StackLayout Spacing="11">
+     <Grid ColumnDefinitions="*,Auto"><Label Text="CIUDAD ABIERTA" TextColor="#FFE18C" FontSize="11" FontAttributes="Bold" VerticalOptions="Center"/><Frame Grid.Column="1" Padding="6,3" CornerRadius="8" BackgroundColor="White"><Image Source="costa_logo.png" WidthRequest="100" HeightRequest="42" Aspect="AspectFit"/></Frame></Grid>
+     <Label Text="Tu ciudad,&#10;a un toque." TextColor="White" FontSize="32" FontAttributes="Bold"/>
+     <Label Text="Reporta una situación, consulta tus incidencias y mantente al día." TextColor="#E6F4FC" FontSize="14"/>
+     <Button Text="+  Crear un reporte" Clicked="OpenReport" BackgroundColor="#FFBF16" TextColor="#153D5B" Margin="0,5,0,0"/>
     </StackLayout>
-  </ScrollView>
+   </Frame>
+   <Grid ColumnDefinitions="*,Auto"><Label Text="Accesos rápidos" FontSize="21" FontAttributes="Bold"/><Label Grid.Column="1" Text="Para tu comunidad" Style="{StaticResource Muted}" VerticalOptions="Center"/></Grid>
+   <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="11" RowSpacing="11">
+    <Frame Padding="15" BackgroundColor="#E8F5FC" BorderColor="#E8F5FC"><Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Servicios"/></Frame.GestureRecognizers><StackLayout Spacing="9"><local:GlyphView Kind="home" Tint="#007EAD" HorizontalOptions="Start"/><Label Text="Servicios" FontAttributes="Bold" FontSize="17"/><Label Text="Trámites y solicitudes" FontSize="12" TextColor="#5F7E92"/></StackLayout></Frame>
+    <Frame Grid.Column="1" Padding="15" BackgroundColor="#F0F7E9" BorderColor="#F0F7E9"><Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Rutas"/></Frame.GestureRecognizers><StackLayout Spacing="9"><local:GlyphView Kind="truck" Tint="#508A2C" HorizontalOptions="Start"/><Label Text="Recolección" FontAttributes="Bold" FontSize="17"/><Label Text="Sectores y recorridos" FontSize="12" TextColor="#5F7E92"/></StackLayout></Frame>
+    <Frame Grid.Row="1" Padding="15" BackgroundColor="#FFF4E8" BorderColor="#FFF4E8"><Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Incidencias"/></Frame.GestureRecognizers><StackLayout Spacing="9"><local:GlyphView Kind="cases" Tint="#C96712" HorizontalOptions="Start"/><Label Text="Mis incidencias" FontAttributes="Bold" FontSize="17"/><Label Text="Detalle y seguimiento" FontSize="12" TextColor="#5F7E92"/></StackLayout></Frame>
+    <Frame Grid.Row="1" Grid.Column="1" Padding="15" BackgroundColor="#EEF0FC" BorderColor="#EEF0FC"><Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCard" CommandParameter="Transparencia"/></Frame.GestureRecognizers><StackLayout Spacing="9"><local:GlyphView Kind="chart" Tint="#545EA4" HorizontalOptions="Start"/><Label Text="Transparencia" FontAttributes="Bold" FontSize="17"/><Label Text="Cifras e indicadores" FontSize="12" TextColor="#5F7E92"/></StackLayout></Frame>
+   </Grid>
+   <Frame Padding="16"><Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenCases"/></Frame.GestureRecognizers><Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="13"><local:GlyphView Kind="cases" VerticalOptions="Center"/><StackLayout Grid.Column="1" Spacing="4"><Label Text="Tus reportes, a mano" FontAttributes="Bold" FontSize="16"/><Label x:Name="ReportSummary" Text="Consulta tus registros y fotografías" Style="{StaticResource Muted}"/></StackLayout><local:GlyphView Grid.Column="2" Kind="arrow" VerticalOptions="Center"/></Grid></Frame>
+   <StackLayout Spacing="0">
+    <Frame Padding="16" Margin="0,0,0,9"><Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenAvisos"/></Frame.GestureRecognizers><Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="13"><local:GlyphView Kind="bell" Tint="#008BC1" VerticalOptions="Center"/><StackLayout Grid.Column="1" Spacing="3"><Label Text="Avisos municipales" FontAttributes="Bold"/><Label Text="Información y novedades de tu ciudad" Style="{StaticResource Muted}"/></StackLayout><local:GlyphView Grid.Column="2" Kind="arrow" VerticalOptions="Center"/></Grid></Frame>
+    <Frame Padding="16"><Frame.GestureRecognizers><TapGestureRecognizer Tapped="OpenAudio"/></Frame.GestureRecognizers><Grid ColumnDefinitions="*,Auto"><StackLayout Spacing="3"><Label Text="La sintonía de tu ciudad" FontAttributes="Bold"/><Label Text="Escucha el audio municipal" Style="{StaticResource Muted}"/></StackLayout><local:GlyphView Grid.Column="1" Kind="arrow" VerticalOptions="Center"/></Grid></Frame>
+   </StackLayout>
+  </StackLayout></ScrollView>
+ </Grid>
 </ContentPage>
-

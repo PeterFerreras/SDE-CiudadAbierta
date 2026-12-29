@@ -1,4 +1,5 @@
 using System;
+using System.Net;
 using System.Net.Http;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
@@ -30,8 +31,8 @@ namespace SDE.CiudadAbierta
         private async Task CargarAvisosAsync()
         {
             Consultar.IsEnabled = false;
-            Avisos.ItemsSource = null;
             Estado.Text = "Consultando…";
+            Loading.IsVisible = Loading.IsRunning = true;
 
             try
             {
@@ -43,7 +44,7 @@ namespace SDE.CiudadAbierta
             {
                 Estado.Text = "La consulta tardó demasiado. Intenta de nuevo.";
             }
-            catch (HttpRequestException)
+            catch (Exception ex) when (ex is HttpRequestException || ex is WebException)
             {
                 Estado.Text = "Los avisos no están disponibles. Pulsa Actualizar avisos para reintentar.";
             }
@@ -54,7 +55,25 @@ namespace SDE.CiudadAbierta
             finally
             {
                 Consultar.IsEnabled = true;
+                Loading.IsVisible = Loading.IsRunning = false;
             }
+        }
+
+        private async void AvisoSeleccionado(object sender, SelectionChangedEventArgs e)
+        {
+            if (e.CurrentSelection.Count == 0) return;
+            var aviso = e.CurrentSelection[0] as AvisoMunicipal;
+            Avisos.SelectedItem = null;
+            if (aviso == null) return;
+            await Navigation.PushAsync(new ContentPage {
+                Title = "Detalle del aviso",
+                Content = new ScrollView { Content = new StackLayout { Padding = 24, Spacing = 18, Children = {
+                    new GlyphView { Kind = "bell", Tint = Color.FromHex("#008BC1"), HorizontalOptions = LayoutOptions.Start },
+                    new Label { Text = "AVISO MUNICIPAL", FontSize = 11, TextColor = Color.FromHex("#008BC1"), FontAttributes = FontAttributes.Bold },
+                    new Label { Text = aviso.Titulo, FontSize = 29, FontAttributes = FontAttributes.Bold },
+                    new Label { Text = aviso.Detalle, FontSize = 17, LineHeight = 1.3 }
+                } } }
+            });
         }
     }
 }

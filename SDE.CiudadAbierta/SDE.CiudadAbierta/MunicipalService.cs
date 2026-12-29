@@ -11,6 +11,15 @@ namespace SDE.CiudadAbierta {
  [DataMember] public string Address { get; set; }
  [DataMember] public string Description { get; set; }
  [DataMember] public string Created { get; set; }
+ [DataMember] public double? Latitude { get; set; }
+ [DataMember] public double? Longitude { get; set; }
+ public bool HasLocation => Latitude.HasValue && Longitude.HasValue;
+ public string CoordinatesText => HasLocation ? string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:F6}, {1:F6}", Latitude.Value, Longitude.Value) : "Sin coordenadas GPS";
+ [DataMember] public List<string> PhotoPaths { get; set; } = new List<string>();
+ public string CoverPhoto => PhotoPaths != null && PhotoPaths.Count > 0 ? PhotoPaths[0] : null;
+ public bool HasPhotos => PhotoPaths != null && PhotoPaths.Count > 0;
+ public string PhotoCountText => (PhotoPaths?.Count ?? 0) + " foto(s)";
+ public string StatusText => "Registrado";
  }
  [DataContract] public class DemoState {
  [DataMember] public List<CitizenCase> Cases { get; set; } = new List<CitizenCase>();
@@ -50,8 +59,8 @@ namespace SDE.CiudadAbierta {
  using(var s=File.Create(temp)) new DataContractJsonSerializer(typeof(DemoState)).WriteObject(s,State);
  File.Copy(temp,path,true); File.Delete(temp);
  }
- public CitizenCase Create(string category,string address,string description) {
- var item=new CitizenCase { Id="SDE-"+Guid.NewGuid().ToString("N").Substring(0,8).ToUpperInvariant(), Category=category, Address=address, Description=description, Created=DateTime.Now.ToString("dd/MM/yyyy HH:mm") };
+ public CitizenCase Create(string category,string address,string description, IEnumerable<string> photoPaths = null, double? latitude = null, double? longitude = null) {
+ var item=new CitizenCase { Id="SDE-"+Guid.NewGuid().ToString("N").Substring(0,8).ToUpperInvariant(), Category=category, Address=address, Description=description, Created=DateTime.Now.ToString("dd/MM/yyyy HH:mm"), PhotoPaths=photoPaths == null ? new List<string>() : new List<string>(photoPaths), Latitude=latitude, Longitude=longitude };
  if(database != null) {
  database.Insert(item);
  State.Cases.Insert(0,item);

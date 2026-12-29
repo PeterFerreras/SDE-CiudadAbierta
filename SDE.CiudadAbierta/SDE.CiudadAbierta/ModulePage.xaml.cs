@@ -28,7 +28,7 @@ namespace SDE.CiudadAbierta {
  Card("Limpieza y retiro de residuos","Solicitud gratuita · 2 a 3 días hábiles (simulado). Indica dirección y tipo de residuos.");
  Card("Uso de espacios públicos","Requiere identificación, ubicación, fecha y descripción de la actividad. Revisión en 5 días (simulado).");
  Card("Planeamiento urbano","Orientación sobre permisos de obra. Requiere identificación y datos del inmueble; tarifas sujetas a evaluación.");
- Action("Solicitar un servicio",async(s,e)=>await Navigation.PushAsync(new ModulePage("Reportar")));
+ Action("Solicitar un servicio",async(s,e)=>await Navigation.PushAsync(new ReportPage()));
  }
  void Report() {
  Intro.Text="Describe la situación. Recibirás un código local para consultar su seguimiento.";
@@ -48,7 +48,7 @@ namespace SDE.CiudadAbierta {
  void Cases() {
  Intro.Text=service.IsDatabaseConnected ? "Registros consultados desde SQLite, la base de datos local de la aplicación." : "Reportes locales. La conexión SQLite no está disponible.";
  if(service.IsDatabaseConnected) Card("Base de datos conectada", "SQLite · ciudad-abierta.db3\nTabla: ReportesCiudadanos\nLos datos se conservan al cerrar la aplicación.");
- var count = new Label { FontAttributes=FontAttributes.Bold, TextColor=Color.FromHex("#007E80") }; Body.Children.Add(count);
+ var count = new Label { FontAttributes=FontAttributes.Bold, TextColor=Color.FromHex("#008BC1") }; Body.Children.Add(count);
  var search=new SearchBar {Placeholder="Buscar por código o sector"}; Body.Children.Add(search);
  var results=new StackLayout {Spacing=14}; Body.Children.Add(results);
  Action rebuild=()=>{
@@ -69,7 +69,7 @@ namespace SDE.CiudadAbierta {
  stack.Children.Add(new Label {Text=c.Id,FontAttributes=FontAttributes.Bold,FontSize=19});
  stack.Children.Add(new Label {Text=c.Category+"\n"+c.Address+"\n"+c.Description});
  stack.Children.Add(new Label {Text="Registro: "+c.Created,FontSize=12});
- stack.Children.Add(new Label {Text=demo?"● Recibido\n│ Validación completada\n● Brigada asignada · En atención\n○ Resolución pendiente":"● Recibido · Guardado en el dispositivo\n○ Validación pendiente\n○ Asignación pendiente\n○ Resolución pendiente",TextColor=Color.FromHex("#007E80")});
+ stack.Children.Add(new Label {Text=demo?"● Recibido\n│ Validación completada\n● Brigada asignada · En atención\n○ Resolución pendiente":"● Recibido · Guardado en el dispositivo\n○ Validación pendiente\n○ Asignación pendiente\n○ Resolución pendiente",TextColor=Color.FromHex("#008BC1")});
  results.Children.Add(new Frame {Content=stack});
  }
  if(results.Children.Count==0) results.Children.Add(new Label {Text="No hay incidencias con ese código o sector."});
@@ -79,7 +79,7 @@ namespace SDE.CiudadAbierta {
  Intro.Text="Recorrido de recolección ilustrativo. Sin GPS ni conexión con vehículos reales.";
  var sector=Pick("Selecciona un sector","Los Mina","Alma Rosa","Villa Duarte"); sector.SelectedIndex=0;
  var info=new Label(); Body.Children.Add(info);
- var progress=new ProgressBar {ProgressColor=Color.FromHex("#007E80"),HeightRequest=10}; Body.Children.Add(progress);
+ var progress=new ProgressBar {ProgressColor=Color.FromHex("#008BC1"),HeightRequest=10}; Body.Children.Add(progress);
  var stops=new Label {FontSize=18}; Body.Children.Add(new Frame {Content=stops});
  var updated=new Label {FontSize=12}; Body.Children.Add(updated);
  int step=1;
@@ -106,7 +106,7 @@ namespace SDE.CiudadAbierta {
  void Transparency() {
  Intro.Text="Cifras de referencia. Consulta los indicadores y el presupuesto.";
  Card("Presupuesto ilustrativo · 2026","RD$ 120 millones programados\nRD$ 78 millones ejecutados · 65%");
- Body.Children.Add(new ProgressBar {Progress=.65,ProgressColor=Color.FromHex("#007E80")});
+ Body.Children.Add(new ProgressBar {Progress=.65,ProgressColor=Color.FromHex("#008BC1")});
  Card("Distribución de ejemplo","Limpieza urbana · 45%\nInfraestructura · 30%\nServicios comunitarios · 15%\nAdministración · 10%");
  Card("Indicadores de ejemplo","240 reportes recibidos\n168 resueltos · 70%\nTiempo medio de atención: 3 días");
  foreach(var title in new[]{"Ejecución presupuestaria","Compras y contrataciones","Rendición de cuentas"}) {
