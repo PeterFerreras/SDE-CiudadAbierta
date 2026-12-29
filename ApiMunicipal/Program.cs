@@ -1,5 +1,9 @@
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.UseUrls("http://127.0.0.1:5096");
+if (string.IsNullOrWhiteSpace(builder.Configuration["urls"]) &&
+    string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("WEBSITE_SITE_NAME")))
+{
+    builder.WebHost.UseUrls("http://127.0.0.1:5096");
+}
 var app = builder.Build();
 
 app.MapGet("/api/avisos", () => new[]
@@ -9,4 +13,5 @@ app.MapGet("/api/avisos", () => new[]
 });
 
 app.Run();
+
 

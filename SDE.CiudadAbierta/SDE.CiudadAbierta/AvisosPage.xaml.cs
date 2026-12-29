@@ -8,7 +8,7 @@ namespace SDE.CiudadAbierta
 {
     public partial class AvisosPage : ContentPage
     {
-        private static readonly Uri Endpoint = new Uri("http://10.0.2.2:5096/api/avisos");
+        private static readonly Uri Endpoint = new Uri("https://sdeciudadabierta-a0f8dxftb3aaakcq.westus3-01.azurewebsites.net/api/avisos");
 
         public AvisosPage()
         {
